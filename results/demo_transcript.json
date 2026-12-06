@@ -1,0 +1,1788 @@
+{
+  "meta": {
+    "student": "Кулинич Дмитро Андрійович",
+    "group": "КН-2528Б",
+    "discipline": "Системи штучного інтелекту",
+    "work": "Лабораторна робота №6 — бот з технологіями ШІ для кібербезпеки (SOC)",
+    "generated_at": "2026-12-06T22:55:25+02:00",
+    "python": "3.14.5 (tags/v3.14.5:5607950, May 10 2026, 10:43:50) [MSC v.1944 64 bit (AMD64)]",
+    "base_dir": "C:\\Users\\Дмитро\\OneDrive\\Desktop\\СШІ_КН-2528Б_Кулинич\\ЛР6_SOC_бот_кібербезпека"
+  },
+  "configuration": {
+    "intents": {
+      "version": "1.0",
+      "language": "uk",
+      "intent_count": 9,
+      "example_count": 134,
+      "vocabulary_size": 1110,
+      "vectorizer": "TF-IDF (words + bigrams), cosine similarity",
+      "idf_formula": "ln((1+N)/(1+df)) + 1",
+      "intents": [
+        {
+          "intent": "greeting",
+          "label": "Привітання",
+          "examples": 14
+        },
+        {
+          "intent": "phishing_report",
+          "label": "Підозра на фішинг",
+          "examples": 15
+        },
+        {
+          "intent": "malware_suspicion",
+          "label": "Підозра на шкідливе ПЗ",
+          "examples": 15
+        },
+        {
+          "intent": "account_compromise",
+          "label": "Компрометація акаунта",
+          "examples": 15
+        },
+        {
+          "intent": "bruteforce_detected",
+          "label": "Брутфорс-атака",
+          "examples": 15
+        },
+        {
+          "intent": "suspicious_network_activity",
+          "label": "Підозріла мережева активність",
+          "examples": 15
+        },
+        {
+          "intent": "data_leak_suspicion",
+          "label": "Підозра на витік даних",
+          "examples": 15
+        },
+        {
+          "intent": "create_incident_ticket",
+          "label": "Створення інцидент-тікета",
+          "examples": 15
+        },
+        {
+          "intent": "unknown",
+          "label": "Невідомий намір",
+          "examples": 15
+        }
+      ]
+    },
+    "entity_types": {
+      "ip_address": "IP-адреса",
+      "email": "Email",
+      "url": "URL",
+      "domain": "Домен",
+      "hash": "Хеш",
+      "cve": "CVE",
+      "port": "Порт",
+      "hostname": "Хост",
+      "protocol": "Протокол",
+      "severity_market": "Критичність",
+      "time_market": "Час"
+    },
+    "memory_turns": 5,
+    "severity_levels": [
+      "низький",
+      "середній",
+      "високий",
+      "критичний"
+    ]
+  },
+  "dialog": [
+    {
+      "step": 1,
+      "message": "Добрий день! Потрібна допомога з підозрілою активністю.",
+      "expected_intent": "greeting",
+      "matches_expected": true,
+      "result": {
+        "reply": "Вітаю! Я SOC-бот — помічник аналітика кібербезпеки. Опишіть подію або підозрілу активність: лист, хеш файлу, IP-адресу, спроби входу, мережевий трафік чи можливий витік даних. Я визначу намір, виділю сутності, оціню критичність і запропоную наступні кроки.",
+        "intent": "greeting",
+        "intent_label": "Привітання",
+        "confidence": 0.8274,
+        "confidence_percent": 82.7,
+        "top_intents": [
+          {
+            "intent": "greeting",
+            "label": "Привітання",
+            "confidence": 0.8274,
+            "similarity": 0.6408
+          },
+          {
+            "intent": "unknown",
+            "label": "Невідомий намір",
+            "confidence": 0.0318,
+            "similarity": 0.0667
+          },
+          {
+            "intent": "malware_suspicion",
+            "label": "Підозра на шкідливе ПЗ",
+            "confidence": 0.021,
+            "similarity": 0.0437
+          }
+        ],
+        "scores": {
+          "greeting": 0.6408,
+          "unknown": 0.0667,
+          "malware_suspicion": 0.0437,
+          "create_incident_ticket": 0.0434,
+          "account_compromise": 0.0405,
+          "data_leak_suspicion": 0.0395,
+          "suspicious_network_activity": 0.0388,
+          "phishing_report": 0.0374,
+          "bruteforce_detected": 0.0348
+        },
+        "entities": {},
+        "entities_list": [],
+        "entity_stats": {
+          "ip_address": 0,
+          "email": 0,
+          "url": 0,
+          "domain": 0,
+          "hash": 0,
+          "cve": 0,
+          "port": 0,
+          "hostname": 0,
+          "protocol": 0,
+          "severity_market": 0,
+          "time_market": 0
+        },
+        "entity_types": {
+          "ip_address": "IP-адреса",
+          "email": "Email",
+          "url": "URL",
+          "domain": "Домен",
+          "hash": "Хеш",
+          "cve": "CVE",
+          "port": "Порт",
+          "hostname": "Хост",
+          "protocol": "Протокол",
+          "severity_market": "Критичність",
+          "time_market": "Час"
+        },
+        "severity": {
+          "level": "низький",
+          "score": 1,
+          "base_level": "низький",
+          "reasons": [
+            "Базовий рівень для наміру «Привітання» — низький"
+          ]
+        },
+        "recommendations": [
+          "Опишіть, що саме сталося, у довільній формі.",
+          "Додайте відомі індикатори: IP, домен, URL, хеш, CVE, порт.",
+          "Вкажіть час події та критичність, якщо вони відомі.",
+          "Попросіть «створити інцидент-тікет», коли потрібна реєстрація."
+        ],
+        "explanation": "Повідомлення містить лише вітання або запит про можливості бота, тому ознак інциденту немає.",
+        "context": {
+          "used": false,
+          "kind": null,
+          "previous_intent": null,
+          "previous_intent_label": null,
+          "turn": 1,
+          "history_size": 0
+        },
+        "classification": {
+          "matched_example": "добрий день",
+          "matched_similarity": 0.6408,
+          "fallback": false,
+          "note": ""
+        },
+        "ticket": null,
+        "dialog": {
+          "turn": 1,
+          "history_size": 0,
+          "max_history": 5
+        },
+        "request_number": 1,
+        "elapsed_ms": 0.41,
+        "timestamp": "2026-12-06T20:55:25+00:00"
+      }
+    },
+    {
+      "step": 2,
+      "message": "Отримав підозрілий лист від bank-support@example.com із посиланням http://secure-login.example.com — просять ввести пароль.",
+      "expected_intent": "phishing_report",
+      "matches_expected": true,
+      "result": {
+        "reply": "Схоже на фішингову атаку. Не переходьте за посиланням і не вводьте облікові дані. Збережіть повний заголовок листа, перевірте справжню адресу відправника та домен у посиланні, а лист передайте на аналіз і блокування. Індикатори: Email: bank-support@example.com; URL: http://secure-login.example.com; Протокол: HTTP; Хост: secure-login.example.com; Домен: example.com. Критичність: середній. Першочергово: Не відкривайте посилання та вкладення, не вводьте пароль.",
+        "intent": "phishing_report",
+        "intent_label": "Підозра на фішинг",
+        "confidence": 0.7421,
+        "confidence_percent": 74.2,
+        "top_intents": [
+          {
+            "intent": "phishing_report",
+            "label": "Підозра на фішинг",
+            "confidence": 0.7421,
+            "similarity": 0.51
+          },
+          {
+            "intent": "account_compromise",
+            "label": "Компрометація акаунта",
+            "confidence": 0.0678,
+            "similarity": 0.1261
+          },
+          {
+            "intent": "malware_suspicion",
+            "label": "Підозра на шкідливе ПЗ",
+            "confidence": 0.0242,
+            "similarity": 0.0431
+          }
+        ],
+        "scores": {
+          "phishing_report": 0.51,
+          "account_compromise": 0.1261,
+          "malware_suspicion": 0.0431,
+          "bruteforce_detected": 0.0393,
+          "suspicious_network_activity": 0.0349,
+          "greeting": 0.0,
+          "data_leak_suspicion": 0.0,
+          "create_incident_ticket": 0.0,
+          "unknown": 0.0
+        },
+        "entities": {
+          "email": [
+            "bank-support@example.com"
+          ],
+          "url": [
+            "http://secure-login.example.com"
+          ],
+          "protocol": [
+            "HTTP"
+          ],
+          "hostname": [
+            "secure-login.example.com"
+          ],
+          "domain": [
+            "example.com"
+          ]
+        },
+        "entities_list": [
+          {
+            "type": "email",
+            "label": "Email",
+            "value": "bank-support@example.com",
+            "start": 28,
+            "end": 52,
+            "subtype": null,
+            "source": "regex"
+          },
+          {
+            "type": "url",
+            "label": "URL",
+            "value": "http://secure-login.example.com",
+            "start": 67,
+            "end": 98,
+            "subtype": null,
+            "source": "regex"
+          },
+          {
+            "type": "protocol",
+            "label": "Протокол",
+            "value": "HTTP",
+            "start": 67,
+            "end": 71,
+            "subtype": null,
+            "source": "regex"
+          },
+          {
+            "type": "hostname",
+            "label": "Хост",
+            "value": "secure-login.example.com",
+            "start": 74,
+            "end": 98,
+            "subtype": null,
+            "source": "url_parser"
+          },
+          {
+            "type": "domain",
+            "label": "Домен",
+            "value": "example.com",
+            "start": 87,
+            "end": 98,
+            "subtype": null,
+            "source": "url_parser"
+          }
+        ],
+        "entity_stats": {
+          "ip_address": 0,
+          "email": 1,
+          "url": 1,
+          "domain": 1,
+          "hash": 0,
+          "cve": 0,
+          "port": 0,
+          "hostname": 1,
+          "protocol": 1,
+          "severity_market": 0,
+          "time_market": 0
+        },
+        "entity_types": {
+          "ip_address": "IP-адреса",
+          "email": "Email",
+          "url": "URL",
+          "domain": "Домен",
+          "hash": "Хеш",
+          "cve": "CVE",
+          "port": "Порт",
+          "hostname": "Хост",
+          "protocol": "Протокол",
+          "severity_market": "Критичність",
+          "time_market": "Час"
+        },
+        "severity": {
+          "level": "середній",
+          "score": 2,
+          "base_level": "середній",
+          "reasons": [
+            "Базовий рівень для наміру «Підозра на фішинг» — середній"
+          ]
+        },
+        "recommendations": [
+          "Не відкривайте посилання та вкладення, не вводьте пароль.",
+          "Збережіть заголовки листа (Received, Reply-To, SPF/DKIM/DMARC).",
+          "Перевірте домен і URL через репутаційні сервіси та пісочницю.",
+          "Заблокуйте відправника й домен у поштовому шлюзі.",
+          "Повідомте користувачів, які могли отримати такий самий лист."
+        ],
+        "explanation": "Повідомлення описує підозрілий лист, посилання або спробу виманити облікові дані — типові ознаки фішингу.",
+        "context": {
+          "used": false,
+          "kind": null,
+          "previous_intent": null,
+          "previous_intent_label": null,
+          "turn": 2,
+          "history_size": 1
+        },
+        "classification": {
+          "matched_example": "лист містить посилання на http://secure-login.example.com",
+          "matched_similarity": 0.51,
+          "fallback": false,
+          "note": ""
+        },
+        "ticket": null,
+        "dialog": {
+          "turn": 2,
+          "history_size": 1,
+          "max_history": 5
+        },
+        "request_number": 2,
+        "elapsed_ms": 0.64,
+        "timestamp": "2026-12-06T20:55:25+00:00"
+      }
+    },
+    {
+      "step": 3,
+      "message": "Це точно?",
+      "expected_intent": "phishing_report",
+      "matches_expected": true,
+      "result": {
+        "reply": "Так, висновок «Підозра на фішинг» підтверджую. Повідомлення описує підозрілий лист, посилання або спробу виманити облікові дані — типові ознаки фішингу. Впевненість класифікатора — 74%, критичність — середній. Наступний крок: Не відкривайте посилання та вкладення, не вводьте пароль.",
+        "intent": "phishing_report",
+        "intent_label": "Підозра на фішинг",
+        "confidence": 0.7421,
+        "confidence_percent": 74.2,
+        "top_intents": [
+          {
+            "intent": "phishing_report",
+            "label": "Підозра на фішинг",
+            "confidence": 0.7421,
+            "similarity": 0.51
+          },
+          {
+            "intent": "account_compromise",
+            "label": "Компрометація акаунта",
+            "confidence": 0.0678,
+            "similarity": 0.1261
+          },
+          {
+            "intent": "malware_suspicion",
+            "label": "Підозра на шкідливе ПЗ",
+            "confidence": 0.0242,
+            "similarity": 0.0431
+          }
+        ],
+        "scores": {},
+        "entities": {
+          "email": [
+            "bank-support@example.com"
+          ],
+          "protocol": [
+            "HTTP"
+          ],
+          "url": [
+            "http://secure-login.example.com"
+          ],
+          "hostname": [
+            "secure-login.example.com"
+          ],
+          "domain": [
+            "example.com"
+          ]
+        },
+        "entities_list": [
+          {
+            "type": "email",
+            "label": "Email",
+            "value": "bank-support@example.com",
+            "start": 28,
+            "end": 52,
+            "subtype": null,
+            "source": "regex"
+          },
+          {
+            "type": "protocol",
+            "label": "Протокол",
+            "value": "HTTP",
+            "start": 67,
+            "end": 71,
+            "subtype": null,
+            "source": "regex"
+          },
+          {
+            "type": "url",
+            "label": "URL",
+            "value": "http://secure-login.example.com",
+            "start": 67,
+            "end": 98,
+            "subtype": null,
+            "source": "regex"
+          },
+          {
+            "type": "hostname",
+            "label": "Хост",
+            "value": "secure-login.example.com",
+            "start": 74,
+            "end": 98,
+            "subtype": null,
+            "source": "url_parser"
+          },
+          {
+            "type": "domain",
+            "label": "Домен",
+            "value": "example.com",
+            "start": 87,
+            "end": 98,
+            "subtype": null,
+            "source": "url_parser"
+          }
+        ],
+        "entity_stats": {
+          "ip_address": 0,
+          "email": 1,
+          "url": 1,
+          "domain": 1,
+          "hash": 0,
+          "cve": 0,
+          "port": 0,
+          "hostname": 1,
+          "protocol": 1,
+          "severity_market": 0,
+          "time_market": 0
+        },
+        "entity_types": {
+          "ip_address": "IP-адреса",
+          "email": "Email",
+          "url": "URL",
+          "domain": "Домен",
+          "hash": "Хеш",
+          "cve": "CVE",
+          "port": "Порт",
+          "hostname": "Хост",
+          "protocol": "Протокол",
+          "severity_market": "Критичність",
+          "time_market": "Час"
+        },
+        "severity": {
+          "level": "середній",
+          "score": 2,
+          "base_level": "середній",
+          "reasons": [
+            "Базовий рівень для наміру «Підозра на фішинг» — середній"
+          ]
+        },
+        "recommendations": [
+          "Не відкривайте посилання та вкладення, не вводьте пароль.",
+          "Збережіть заголовки листа (Received, Reply-To, SPF/DKIM/DMARC).",
+          "Перевірте домен і URL через репутаційні сервіси та пісочницю.",
+          "Заблокуйте відправника й домен у поштовому шлюзі.",
+          "Повідомте користувачів, які могли отримати такий самий лист."
+        ],
+        "explanation": "Повідомлення описує підозрілий лист, посилання або спробу виманити облікові дані — типові ознаки фішингу.",
+        "context": {
+          "used": true,
+          "kind": "confirm",
+          "previous_intent": "phishing_report",
+          "previous_intent_label": "Підозра на фішинг",
+          "turn": 3,
+          "history_size": 2
+        },
+        "classification": {
+          "matched_example": "лист містить посилання на http://secure-login.example.com",
+          "matched_similarity": 0.0,
+          "fallback": false,
+          "note": "Використано контекст діалогу (confirm)."
+        },
+        "ticket": null,
+        "dialog": {
+          "turn": 3,
+          "history_size": 2,
+          "max_history": 5
+        },
+        "request_number": 3,
+        "elapsed_ms": 0.11,
+        "timestamp": "2026-12-06T20:55:25+00:00"
+      }
+    },
+    {
+      "step": 4,
+      "message": "Що робити далі?",
+      "expected_intent": "phishing_report",
+      "matches_expected": true,
+      "result": {
+        "reply": "Для наміру «Підозра на фішинг» рекомендую такий план дій:\n1. Не відкривайте посилання та вкладення, не вводьте пароль.\n2. Збережіть заголовки листа (Received, Reply-To, SPF/DKIM/DMARC).\n3. Перевірте домен і URL через репутаційні сервіси та пісочницю.\n4. Заблокуйте відправника й домен у поштовому шлюзі.\n5. Повідомте користувачів, які могли отримати такий самий лист.\nПоточний рівень критичності — середній.",
+        "intent": "phishing_report",
+        "intent_label": "Підозра на фішинг",
+        "confidence": 0.7421,
+        "confidence_percent": 74.2,
+        "top_intents": [
+          {
+            "intent": "phishing_report",
+            "label": "Підозра на фішинг",
+            "confidence": 0.7421,
+            "similarity": 0.51
+          },
+          {
+            "intent": "account_compromise",
+            "label": "Компрометація акаунта",
+            "confidence": 0.0678,
+            "similarity": 0.1261
+          },
+          {
+            "intent": "malware_suspicion",
+            "label": "Підозра на шкідливе ПЗ",
+            "confidence": 0.0242,
+            "similarity": 0.0431
+          }
+        ],
+        "scores": {},
+        "entities": {
+          "email": [
+            "bank-support@example.com"
+          ],
+          "protocol": [
+            "HTTP"
+          ],
+          "url": [
+            "http://secure-login.example.com"
+          ],
+          "hostname": [
+            "secure-login.example.com"
+          ],
+          "domain": [
+            "example.com"
+          ]
+        },
+        "entities_list": [
+          {
+            "type": "email",
+            "label": "Email",
+            "value": "bank-support@example.com",
+            "start": 28,
+            "end": 52,
+            "subtype": null,
+            "source": "regex"
+          },
+          {
+            "type": "protocol",
+            "label": "Протокол",
+            "value": "HTTP",
+            "start": 67,
+            "end": 71,
+            "subtype": null,
+            "source": "regex"
+          },
+          {
+            "type": "url",
+            "label": "URL",
+            "value": "http://secure-login.example.com",
+            "start": 67,
+            "end": 98,
+            "subtype": null,
+            "source": "regex"
+          },
+          {
+            "type": "hostname",
+            "label": "Хост",
+            "value": "secure-login.example.com",
+            "start": 74,
+            "end": 98,
+            "subtype": null,
+            "source": "url_parser"
+          },
+          {
+            "type": "domain",
+            "label": "Домен",
+            "value": "example.com",
+            "start": 87,
+            "end": 98,
+            "subtype": null,
+            "source": "url_parser"
+          }
+        ],
+        "entity_stats": {
+          "ip_address": 0,
+          "email": 1,
+          "url": 1,
+          "domain": 1,
+          "hash": 0,
+          "cve": 0,
+          "port": 0,
+          "hostname": 1,
+          "protocol": 1,
+          "severity_market": 0,
+          "time_market": 0
+        },
+        "entity_types": {
+          "ip_address": "IP-адреса",
+          "email": "Email",
+          "url": "URL",
+          "domain": "Домен",
+          "hash": "Хеш",
+          "cve": "CVE",
+          "port": "Порт",
+          "hostname": "Хост",
+          "protocol": "Протокол",
+          "severity_market": "Критичність",
+          "time_market": "Час"
+        },
+        "severity": {
+          "level": "середній",
+          "score": 2,
+          "base_level": "середній",
+          "reasons": [
+            "Базовий рівень для наміру «Підозра на фішинг» — середній"
+          ]
+        },
+        "recommendations": [
+          "Не відкривайте посилання та вкладення, не вводьте пароль.",
+          "Збережіть заголовки листа (Received, Reply-To, SPF/DKIM/DMARC).",
+          "Перевірте домен і URL через репутаційні сервіси та пісочницю.",
+          "Заблокуйте відправника й домен у поштовому шлюзі.",
+          "Повідомте користувачів, які могли отримати такий самий лист."
+        ],
+        "explanation": "Повідомлення описує підозрілий лист, посилання або спробу виманити облікові дані — типові ознаки фішингу.",
+        "context": {
+          "used": true,
+          "kind": "next_steps",
+          "previous_intent": "phishing_report",
+          "previous_intent_label": "Підозра на фішинг",
+          "turn": 4,
+          "history_size": 3
+        },
+        "classification": {
+          "matched_example": "лист містить посилання на http://secure-login.example.com",
+          "matched_similarity": 0.0,
+          "fallback": false,
+          "note": "Використано контекст діалогу (next_steps)."
+        },
+        "ticket": null,
+        "dialog": {
+          "turn": 4,
+          "history_size": 3,
+          "max_history": 5
+        },
+        "request_number": 4,
+        "elapsed_ms": 0.11,
+        "timestamp": "2026-12-06T20:55:25+00:00"
+      }
+    },
+    {
+      "step": 5,
+      "message": "На сервері SRV-DB01 знайшли файл з хешем 44d88612fea8a8f36de82e1278abb02f, антивірус згадує CVE-2024-3400, ситуація критична.",
+      "expected_intent": "malware_suspicion",
+      "matches_expected": true,
+      "result": {
+        "reply": "Є ознаки зараження шкідливим ПЗ. Ізолюйте хост від мережі, не вимикайте його без потреби (щоб зберегти енергозалежні артефакти), зберіть хеші файлів і логи EDR, після чого запустіть перевірку в пісочниці. Індикатори: Хост: SRV-DB01; Хеш: 44d88612fea8a8f36de82e1278abb02f; CVE: CVE-2024-3400. Критичність: критичний. Першочергово: Відключіть уражений хост від мережі, збережіть його стан.",
+        "intent": "malware_suspicion",
+        "intent_label": "Підозра на шкідливе ПЗ",
+        "confidence": 0.4814,
+        "confidence_percent": 48.1,
+        "top_intents": [
+          {
+            "intent": "malware_suspicion",
+            "label": "Підозра на шкідливе ПЗ",
+            "confidence": 0.4814,
+            "similarity": 0.324
+          },
+          {
+            "intent": "data_leak_suspicion",
+            "label": "Підозра на витік даних",
+            "confidence": 0.1386,
+            "similarity": 0.1614
+          },
+          {
+            "intent": "unknown",
+            "label": "Невідомий намір",
+            "confidence": 0.0585,
+            "similarity": 0.0708
+          }
+        ],
+        "scores": {
+          "malware_suspicion": 0.324,
+          "data_leak_suspicion": 0.1614,
+          "unknown": 0.0708,
+          "bruteforce_detected": 0.0619,
+          "phishing_report": 0.0576,
+          "create_incident_ticket": 0.0461,
+          "account_compromise": 0.043,
+          "suspicious_network_activity": 0.0411,
+          "greeting": 0.0
+        },
+        "entities": {
+          "hostname": [
+            "SRV-DB01"
+          ],
+          "hash": [
+            "44d88612fea8a8f36de82e1278abb02f"
+          ],
+          "cve": [
+            "CVE-2024-3400"
+          ],
+          "severity_market": [
+            "критична"
+          ]
+        },
+        "entities_list": [
+          {
+            "type": "hostname",
+            "label": "Хост",
+            "value": "SRV-DB01",
+            "start": 11,
+            "end": 19,
+            "subtype": null,
+            "source": "regex"
+          },
+          {
+            "type": "hash",
+            "label": "Хеш",
+            "value": "44d88612fea8a8f36de82e1278abb02f",
+            "start": 41,
+            "end": 73,
+            "subtype": "md5",
+            "source": "regex"
+          },
+          {
+            "type": "cve",
+            "label": "CVE",
+            "value": "CVE-2024-3400",
+            "start": 92,
+            "end": 105,
+            "subtype": null,
+            "source": "regex"
+          },
+          {
+            "type": "severity_market",
+            "label": "Критичність",
+            "value": "критична",
+            "start": 116,
+            "end": 124,
+            "subtype": null,
+            "source": "regex",
+            "level": "критичний"
+          }
+        ],
+        "entity_stats": {
+          "ip_address": 0,
+          "email": 0,
+          "url": 0,
+          "domain": 0,
+          "hash": 1,
+          "cve": 1,
+          "port": 0,
+          "hostname": 1,
+          "protocol": 0,
+          "severity_market": 1,
+          "time_market": 0
+        },
+        "entity_types": {
+          "ip_address": "IP-адреса",
+          "email": "Email",
+          "url": "URL",
+          "domain": "Домен",
+          "hash": "Хеш",
+          "cve": "CVE",
+          "port": "Порт",
+          "hostname": "Хост",
+          "protocol": "Протокол",
+          "severity_market": "Критичність",
+          "time_market": "Час"
+        },
+        "severity": {
+          "level": "критичний",
+          "score": 4,
+          "base_level": "високий",
+          "reasons": [
+            "Базовий рівень для наміру «Підозра на шкідливе ПЗ» — високий",
+            "Виявлено хеш файлу — додатковий індикатор шкідливого ПЗ (+1)",
+            "Виявлено ідентифікатор CVE — відома вразливість (+1)",
+            "Явно вказана критичність «критичний» підтверджує оцінку"
+          ]
+        },
+        "recommendations": [
+          "Відключіть уражений хост від мережі, збережіть його стан.",
+          "Зберіть хеші (MD5/SHA-1/SHA-256), шляхи та логи EDR/антивіруса.",
+          "Перевірте файли в пісочниці та на VirusTotal.",
+          "Знайдіть інші хости з тими самими індикаторами.",
+          "Відновіть систему з перевіреного бекапу після очищення."
+        ],
+        "explanation": "Згадано вірус, троян, ransomware, підозрілий процес або виконуваний файл — це сценарій реагування на malware.",
+        "context": {
+          "used": false,
+          "kind": null,
+          "previous_intent": null,
+          "previous_intent_label": null,
+          "turn": 5,
+          "history_size": 4
+        },
+        "classification": {
+          "matched_example": "ransomware зашифрував файли на сервері",
+          "matched_similarity": 0.324,
+          "fallback": false,
+          "note": ""
+        },
+        "ticket": null,
+        "dialog": {
+          "turn": 5,
+          "history_size": 4,
+          "max_history": 5
+        },
+        "request_number": 5,
+        "elapsed_ms": 0.55,
+        "timestamp": "2026-12-06T20:55:25+00:00"
+      }
+    },
+    {
+      "step": 6,
+      "message": "У логах 500 failed login на SSH порт 22 з IP 185.220.101.7 за 10 хвилин.",
+      "expected_intent": "bruteforce_detected",
+      "matches_expected": true,
+      "result": {
+        "reply": "Зафіксовано ознаки перебору паролів. Заблокуйте джерело на мережевому рівні, тимчасово обмежте вхід для цільових акаунтів, увімкніть rate limiting і перевірте, чи не було успішного входу серед невдалих спроб. Індикатори: Протокол: SSH; Порт: 22; IP-адреса: 185.220.101.7; Час: за 10 хвилин. Критичність: критичний. Першочергово: Заблокуйте IP-джерело на firewall або WAF.",
+        "intent": "bruteforce_detected",
+        "intent_label": "Брутфорс-атака",
+        "confidence": 0.8404,
+        "confidence_percent": 84.0,
+        "top_intents": [
+          {
+            "intent": "bruteforce_detected",
+            "label": "Брутфорс-атака",
+            "confidence": 0.8404,
+            "similarity": 0.6723
+          },
+          {
+            "intent": "malware_suspicion",
+            "label": "Підозра на шкідливе ПЗ",
+            "confidence": 0.0853,
+            "similarity": 0.1807
+          },
+          {
+            "intent": "account_compromise",
+            "label": "Компрометація акаунта",
+            "confidence": 0.0557,
+            "similarity": 0.1191
+          }
+        ],
+        "scores": {
+          "bruteforce_detected": 0.6723,
+          "malware_suspicion": 0.1807,
+          "account_compromise": 0.1191,
+          "phishing_report": 0.0757,
+          "suspicious_network_activity": 0.048,
+          "data_leak_suspicion": 0.0478,
+          "unknown": 0.0411,
+          "create_incident_ticket": 0.0376,
+          "greeting": 0.0
+        },
+        "entities": {
+          "protocol": [
+            "SSH"
+          ],
+          "port": [
+            "22"
+          ],
+          "ip_address": [
+            "185.220.101.7"
+          ],
+          "time_market": [
+            "за 10 хвилин"
+          ]
+        },
+        "entities_list": [
+          {
+            "type": "protocol",
+            "label": "Протокол",
+            "value": "SSH",
+            "start": 28,
+            "end": 31,
+            "subtype": null,
+            "source": "regex"
+          },
+          {
+            "type": "port",
+            "label": "Порт",
+            "value": "22",
+            "start": 37,
+            "end": 39,
+            "subtype": null,
+            "source": "regex"
+          },
+          {
+            "type": "ip_address",
+            "label": "IP-адреса",
+            "value": "185.220.101.7",
+            "start": 45,
+            "end": 58,
+            "subtype": null,
+            "source": "regex"
+          },
+          {
+            "type": "time_market",
+            "label": "Час",
+            "value": "за 10 хвилин",
+            "start": 59,
+            "end": 71,
+            "subtype": null,
+            "source": "regex"
+          }
+        ],
+        "entity_stats": {
+          "ip_address": 1,
+          "email": 0,
+          "url": 0,
+          "domain": 0,
+          "hash": 0,
+          "cve": 0,
+          "port": 1,
+          "hostname": 0,
+          "protocol": 1,
+          "severity_market": 0,
+          "time_market": 1
+        },
+        "entity_types": {
+          "ip_address": "IP-адреса",
+          "email": "Email",
+          "url": "URL",
+          "domain": "Домен",
+          "hash": "Хеш",
+          "cve": "CVE",
+          "port": "Порт",
+          "hostname": "Хост",
+          "protocol": "Протокол",
+          "severity_market": "Критичність",
+          "time_market": "Час"
+        },
+        "severity": {
+          "level": "критичний",
+          "score": 4,
+          "base_level": "середній",
+          "reasons": [
+            "Базовий рівень для наміру «Брутфорс-атака» — середній",
+            "Задіяно чутливий порт 22 (+1)",
+            "Зовнішня IP-адреса 185.220.101.7 (+1)"
+          ]
+        },
+        "recommendations": [
+          "Заблокуйте IP-джерело на firewall або WAF.",
+          "Перевірте журнали на успішну автентифікацію після серії помилок.",
+          "Увімкніть rate limiting, CAPTCHA та блокування акаунта.",
+          "Запровадьте MFA для віддаленого доступу (RDP, SSH, VPN).",
+          "Повідомте власників акаунтів і службу підтримки."
+        ],
+        "explanation": "Згадано велику кількість невдалих спроб входу, підбір пароля, password spraying або брутфорс.",
+        "context": {
+          "used": false,
+          "kind": null,
+          "previous_intent": null,
+          "previous_intent_label": null,
+          "turn": 6,
+          "history_size": 5
+        },
+        "classification": {
+          "matched_example": "логи показують 500 failed login за 10 хвилин",
+          "matched_similarity": 0.6723,
+          "fallback": false,
+          "note": ""
+        },
+        "ticket": null,
+        "dialog": {
+          "turn": 6,
+          "history_size": 5,
+          "max_history": 5
+        },
+        "request_number": 6,
+        "elapsed_ms": 0.59,
+        "timestamp": "2026-12-06T20:55:25+00:00"
+      }
+    },
+    {
+      "step": 7,
+      "message": "Користувач помітив вхід у пошту з невідомого пристрою о 03:15, можливо акаунт зламано.",
+      "expected_intent": "account_compromise",
+      "matches_expected": true,
+      "result": {
+        "reply": "Схоже на компрометацію облікового запису. Негайно заблокуйте сесії та змініть пароль, перевірте правила пересилання листів і MFA, а також журнали входів, щоб визначити джерело доступу. Індикатори: Час: о 03:15. Критичність: високий. Першочергово: Завершіть активні сесії та скиньте пароль користувача.",
+        "intent": "account_compromise",
+        "intent_label": "Компрометація акаунта",
+        "confidence": 0.5433,
+        "confidence_percent": 54.3,
+        "top_intents": [
+          {
+            "intent": "account_compromise",
+            "label": "Компрометація акаунта",
+            "confidence": 0.5433,
+            "similarity": 0.3528
+          },
+          {
+            "intent": "suspicious_network_activity",
+            "label": "Підозріла мережева активність",
+            "confidence": 0.0645,
+            "similarity": 0.0848
+          },
+          {
+            "intent": "phishing_report",
+            "label": "Підозра на фішинг",
+            "confidence": 0.0619,
+            "similarity": 0.0811
+          }
+        ],
+        "scores": {
+          "account_compromise": 0.3528,
+          "suspicious_network_activity": 0.0848,
+          "phishing_report": 0.0811,
+          "bruteforce_detected": 0.0739,
+          "data_leak_suspicion": 0.071,
+          "malware_suspicion": 0.0622,
+          "unknown": 0.0451,
+          "create_incident_ticket": 0.0412,
+          "greeting": 0.0
+        },
+        "entities": {
+          "time_market": [
+            "о 03:15"
+          ]
+        },
+        "entities_list": [
+          {
+            "type": "time_market",
+            "label": "Час",
+            "value": "о 03:15",
+            "start": 54,
+            "end": 61,
+            "subtype": null,
+            "source": "regex"
+          }
+        ],
+        "entity_stats": {
+          "ip_address": 0,
+          "email": 0,
+          "url": 0,
+          "domain": 0,
+          "hash": 0,
+          "cve": 0,
+          "port": 0,
+          "hostname": 0,
+          "protocol": 0,
+          "severity_market": 0,
+          "time_market": 1
+        },
+        "entity_types": {
+          "ip_address": "IP-адреса",
+          "email": "Email",
+          "url": "URL",
+          "domain": "Домен",
+          "hash": "Хеш",
+          "cve": "CVE",
+          "port": "Порт",
+          "hostname": "Хост",
+          "protocol": "Протокол",
+          "severity_market": "Критичність",
+          "time_market": "Час"
+        },
+        "severity": {
+          "level": "високий",
+          "score": 3,
+          "base_level": "високий",
+          "reasons": [
+            "Базовий рівень для наміру «Компрометація акаунта» — високий"
+          ]
+        },
+        "recommendations": [
+          "Завершіть активні сесії та скиньте пароль користувача.",
+          "Перевірте MFA, резервні адреси й правила пересилання пошти.",
+          "Проаналізуйте журнали входів: IP, пристрій, геолокацію, час.",
+          "Перевірте, чи не створено нових ключів доступу або застосунків.",
+          "Повідомте користувача та колег про можливу розсилку від його імені."
+        ],
+        "explanation": "Повідомлення описує невідомий вхід, зміну пароля або інші дії з обліковим записом без згоди користувача.",
+        "context": {
+          "used": false,
+          "kind": null,
+          "previous_intent": null,
+          "previous_intent_label": null,
+          "turn": 7,
+          "history_size": 5
+        },
+        "classification": {
+          "matched_example": "користувач отримав лист про вхід із невідомого пристрою",
+          "matched_similarity": 0.3528,
+          "fallback": false,
+          "note": ""
+        },
+        "ticket": null,
+        "dialog": {
+          "turn": 7,
+          "history_size": 5,
+          "max_history": 5
+        },
+        "request_number": 7,
+        "elapsed_ms": 0.52,
+        "timestamp": "2026-12-06T20:55:25+00:00"
+      }
+    },
+    {
+      "step": 8,
+      "message": "З мережі йде підозрілий трафік до домену cdn-update.xyz на порт 4444 через HTTPS.",
+      "expected_intent": "suspicious_network_activity",
+      "matches_expected": true,
+      "result": {
+        "reply": "Повідомлення вказує на аномальну мережеву активність. Зафіксуйте NetFlow/DNS-логи, перевірте репутацію віддалених адрес і доменів, ізолюйте підозрілий хост та проаналізуйте, чи немає ознак C2-каналу. Індикатори: Домен: cdn-update.xyz; Порт: 4444; Протокол: HTTPS. Критичність: середній. Першочергово: Збережіть PCAP, NetFlow, DNS і проксі-логи за період події.",
+        "intent": "suspicious_network_activity",
+        "intent_label": "Підозріла мережева активність",
+        "confidence": 0.669,
+        "confidence_percent": 66.9,
+        "top_intents": [
+          {
+            "intent": "suspicious_network_activity",
+            "label": "Підозріла мережева активність",
+            "confidence": 0.669,
+            "similarity": 0.4524
+          },
+          {
+            "intent": "bruteforce_detected",
+            "label": "Брутфорс-атака",
+            "confidence": 0.0722,
+            "similarity": 0.1224
+          },
+          {
+            "intent": "malware_suspicion",
+            "label": "Підозра на шкідливе ПЗ",
+            "confidence": 0.0622,
+            "similarity": 0.1059
+          }
+        ],
+        "scores": {
+          "suspicious_network_activity": 0.4524,
+          "bruteforce_detected": 0.1224,
+          "malware_suspicion": 0.1059,
+          "phishing_report": 0.0907,
+          "data_leak_suspicion": 0.0756,
+          "account_compromise": 0.0552,
+          "unknown": 0.0543,
+          "create_incident_ticket": 0.0346,
+          "greeting": 0.0
+        },
+        "entities": {
+          "domain": [
+            "cdn-update.xyz"
+          ],
+          "port": [
+            "4444"
+          ],
+          "protocol": [
+            "HTTPS"
+          ]
+        },
+        "entities_list": [
+          {
+            "type": "domain",
+            "label": "Домен",
+            "value": "cdn-update.xyz",
+            "start": 41,
+            "end": 55,
+            "subtype": null,
+            "source": "regex"
+          },
+          {
+            "type": "port",
+            "label": "Порт",
+            "value": "4444",
+            "start": 64,
+            "end": 68,
+            "subtype": null,
+            "source": "regex"
+          },
+          {
+            "type": "protocol",
+            "label": "Протокол",
+            "value": "HTTPS",
+            "start": 75,
+            "end": 80,
+            "subtype": null,
+            "source": "regex"
+          }
+        ],
+        "entity_stats": {
+          "ip_address": 0,
+          "email": 0,
+          "url": 0,
+          "domain": 1,
+          "hash": 0,
+          "cve": 0,
+          "port": 1,
+          "hostname": 0,
+          "protocol": 1,
+          "severity_market": 0,
+          "time_market": 0
+        },
+        "entity_types": {
+          "ip_address": "IP-адреса",
+          "email": "Email",
+          "url": "URL",
+          "domain": "Домен",
+          "hash": "Хеш",
+          "cve": "CVE",
+          "port": "Порт",
+          "hostname": "Хост",
+          "protocol": "Протокол",
+          "severity_market": "Критичність",
+          "time_market": "Час"
+        },
+        "severity": {
+          "level": "середній",
+          "score": 2,
+          "base_level": "середній",
+          "reasons": [
+            "Базовий рівень для наміру «Підозріла мережева активність» — середній"
+          ]
+        },
+        "recommendations": [
+          "Збережіть PCAP, NetFlow, DNS і проксі-логи за період події.",
+          "Перевірте репутацію IP та доменів, зв'язки з відомими C2.",
+          "Ізолюйте хост із підозрілим трафіком для аналізу.",
+          "Перевірте нетипові порти, тунелювання та beaconing.",
+          "За потреби оновіть правила IDS/IPS і заблокуйте індикатори."
+        ],
+        "explanation": "Повідомлення описує підозрілий трафік, сканування портів, DNS-аномалії або з'єднання з невідомими хостами.",
+        "context": {
+          "used": false,
+          "kind": null,
+          "previous_intent": null,
+          "previous_intent_label": null,
+          "turn": 8,
+          "history_size": 5
+        },
+        "classification": {
+          "matched_example": "у мережі зафіксовано підозрілий трафік до невідомого хоста",
+          "matched_similarity": 0.4524,
+          "fallback": false,
+          "note": ""
+        },
+        "ticket": null,
+        "dialog": {
+          "turn": 8,
+          "history_size": 5,
+          "max_history": 5
+        },
+        "request_number": 8,
+        "elapsed_ms": 0.52,
+        "timestamp": "2026-12-06T20:55:25+00:00"
+      }
+    },
+    {
+      "step": 9,
+      "message": "Можливий витік персональних даних клієнтів через пошту support@example.com, база з'явилася на форумі, критично.",
+      "expected_intent": "data_leak_suspicion",
+      "matches_expected": true,
+      "result": {
+        "reply": "Це потенційний витік даних — критичний сценарій. Негайно обмежте доступ до джерела даних, збережіть докази та логи, визначте обсяг і категорії даних, після чого підключіть керівництво, юристів і команду реагування. Індикатори: Email: support@example.com; Домен: example.com. Критичність: критичний. Першочергово: Зупиніть подальше вивантаження та обмежте доступ до даних.",
+        "intent": "data_leak_suspicion",
+        "intent_label": "Підозра на витік даних",
+        "confidence": 0.6616,
+        "confidence_percent": 66.2,
+        "top_intents": [
+          {
+            "intent": "data_leak_suspicion",
+            "label": "Підозра на витік даних",
+            "confidence": 0.6616,
+            "similarity": 0.4689
+          },
+          {
+            "intent": "phishing_report",
+            "label": "Підозра на фішинг",
+            "confidence": 0.1733,
+            "similarity": 0.2606
+          },
+          {
+            "intent": "bruteforce_detected",
+            "label": "Брутфорс-атака",
+            "confidence": 0.0422,
+            "similarity": 0.0744
+          }
+        ],
+        "scores": {
+          "data_leak_suspicion": 0.4689,
+          "phishing_report": 0.2606,
+          "bruteforce_detected": 0.0744,
+          "malware_suspicion": 0.0649,
+          "account_compromise": 0.0442,
+          "suspicious_network_activity": 0.0377,
+          "unknown": 0.0209,
+          "create_incident_ticket": 0.0188,
+          "greeting": 0.0
+        },
+        "entities": {
+          "email": [
+            "support@example.com"
+          ],
+          "domain": [
+            "example.com"
+          ],
+          "severity_market": [
+            "критично"
+          ]
+        },
+        "entities_list": [
+          {
+            "type": "email",
+            "label": "Email",
+            "value": "support@example.com",
+            "start": 55,
+            "end": 74,
+            "subtype": null,
+            "source": "regex"
+          },
+          {
+            "type": "domain",
+            "label": "Домен",
+            "value": "example.com",
+            "start": 63,
+            "end": 74,
+            "subtype": null,
+            "source": "email_parser"
+          },
+          {
+            "type": "severity_market",
+            "label": "Критичність",
+            "value": "критично",
+            "start": 102,
+            "end": 110,
+            "subtype": null,
+            "source": "regex",
+            "level": "критичний"
+          }
+        ],
+        "entity_stats": {
+          "ip_address": 0,
+          "email": 1,
+          "url": 0,
+          "domain": 1,
+          "hash": 0,
+          "cve": 0,
+          "port": 0,
+          "hostname": 0,
+          "protocol": 0,
+          "severity_market": 1,
+          "time_market": 0
+        },
+        "entity_types": {
+          "ip_address": "IP-адреса",
+          "email": "Email",
+          "url": "URL",
+          "domain": "Домен",
+          "hash": "Хеш",
+          "cve": "CVE",
+          "port": "Порт",
+          "hostname": "Хост",
+          "protocol": "Протокол",
+          "severity_market": "Критичність",
+          "time_market": "Час"
+        },
+        "severity": {
+          "level": "критичний",
+          "score": 4,
+          "base_level": "критичний",
+          "reasons": [
+            "Базовий рівень для наміру «Підозра на витік даних» — критичний",
+            "Явно вказана критичність «критичний» підтверджує оцінку"
+          ]
+        },
+        "recommendations": [
+          "Зупиніть подальше вивантаження та обмежте доступ до даних.",
+          "Збережіть логи, копії файлів і сліди ексфільтрації.",
+          "Визначте обсяг, категорії даних і постраждалих осіб.",
+          "Перевірте канали витоку: пошта, USB, хмара, API, репозиторії.",
+          "Залучіть керівництво, юристів і DPO; підготуйте повідомлення."
+        ],
+        "explanation": "Повідомлення містить ознаки витоку, викрадення або публікації конфіденційних даних.",
+        "context": {
+          "used": false,
+          "kind": null,
+          "previous_intent": null,
+          "previous_intent_label": null,
+          "turn": 9,
+          "history_size": 5
+        },
+        "classification": {
+          "matched_example": "підозрюю витік персональних даних клієнтів",
+          "matched_similarity": 0.4689,
+          "fallback": false,
+          "note": ""
+        },
+        "ticket": null,
+        "dialog": {
+          "turn": 9,
+          "history_size": 5,
+          "max_history": 5
+        },
+        "request_number": 9,
+        "elapsed_ms": 0.57,
+        "timestamp": "2026-12-06T20:55:25+00:00"
+      }
+    },
+    {
+      "step": 10,
+      "message": "Створи інцидент-тікет для цієї події.",
+      "expected_intent": "create_incident_ticket",
+      "matches_expected": true,
+      "result": {
+        "reply": "Готую інцидент-тікет: фіксую опис події, визначений намір, сутності, рівень критичності та рекомендації. Тікет слід передати черговому аналітику SOC із зазначенням пріоритету. Індикатори: Email: support@example.com; Домен: example.com. Критичність: критичний. Першочергово: Перевірте коректність опису та індикаторів у тікеті. Тікет INC-20261206-0001 створено, пріоритет P1, статус — відкритий.",
+        "intent": "create_incident_ticket",
+        "intent_label": "Створення інцидент-тікета",
+        "confidence": 0.99,
+        "confidence_percent": 99.0,
+        "top_intents": [
+          {
+            "intent": "create_incident_ticket",
+            "label": "Створення інцидент-тікета",
+            "confidence": 0.99,
+            "similarity": 1.0
+          },
+          {
+            "intent": "greeting",
+            "label": "Привітання",
+            "confidence": 0.0,
+            "similarity": 0.0
+          },
+          {
+            "intent": "phishing_report",
+            "label": "Підозра на фішинг",
+            "confidence": 0.0,
+            "similarity": 0.0
+          }
+        ],
+        "scores": {
+          "create_incident_ticket": 1.0,
+          "greeting": 0.0,
+          "phishing_report": 0.0,
+          "malware_suspicion": 0.0,
+          "account_compromise": 0.0,
+          "bruteforce_detected": 0.0,
+          "suspicious_network_activity": 0.0,
+          "data_leak_suspicion": 0.0,
+          "unknown": 0.0
+        },
+        "entities": {
+          "email": [
+            "support@example.com"
+          ],
+          "domain": [
+            "example.com"
+          ],
+          "severity_market": [
+            "критично"
+          ]
+        },
+        "entities_list": [
+          {
+            "type": "email",
+            "label": "Email",
+            "value": "support@example.com",
+            "start": 55,
+            "end": 74,
+            "subtype": null,
+            "source": "regex"
+          },
+          {
+            "type": "domain",
+            "label": "Домен",
+            "value": "example.com",
+            "start": 63,
+            "end": 74,
+            "subtype": null,
+            "source": "email_parser"
+          },
+          {
+            "type": "severity_market",
+            "label": "Критичність",
+            "value": "критично",
+            "start": 102,
+            "end": 110,
+            "subtype": null,
+            "source": "regex",
+            "level": "критичний"
+          }
+        ],
+        "entity_stats": {
+          "ip_address": 0,
+          "email": 1,
+          "url": 0,
+          "domain": 1,
+          "hash": 0,
+          "cve": 0,
+          "port": 0,
+          "hostname": 0,
+          "protocol": 0,
+          "severity_market": 1,
+          "time_market": 0
+        },
+        "entity_types": {
+          "ip_address": "IP-адреса",
+          "email": "Email",
+          "url": "URL",
+          "domain": "Домен",
+          "hash": "Хеш",
+          "cve": "CVE",
+          "port": "Порт",
+          "hostname": "Хост",
+          "protocol": "Протокол",
+          "severity_market": "Критичність",
+          "time_market": "Час"
+        },
+        "severity": {
+          "level": "критичний",
+          "score": 4,
+          "base_level": "середній",
+          "reasons": [
+            "Базовий рівень для наміру «Створення інцидент-тікета» — середній",
+            "У тексті або контексті явно вказана критичність — не нижче «критичний»"
+          ]
+        },
+        "recommendations": [
+          "Перевірте коректність опису та індикаторів у тікеті.",
+          "Призначте власника й пріоритет відповідно до критичності.",
+          "Додайте посилання на логи, артефакти та цей діалог.",
+          "Зафіксуйте час виявлення та SLA реагування.",
+          "Повідомте відповідальну команду про новий інцидент."
+        ],
+        "explanation": "Користувач прямо просить створити, зареєструвати або оформити інцидент-тікет.",
+        "context": {
+          "used": true,
+          "kind": "ticket_link",
+          "previous_intent": "data_leak_suspicion",
+          "previous_intent_label": "Підозра на витік даних",
+          "turn": 10,
+          "history_size": 5
+        },
+        "classification": {
+          "matched_example": "створи інцидент-тікет для цієї події",
+          "matched_similarity": 1.0,
+          "fallback": false,
+          "note": ""
+        },
+        "ticket": {
+          "id": "INC-20261206-0001",
+          "created_at": "2026-12-06T20:55:25+00:00",
+          "title": "Створення інцидент-тікета: Можливий витік персональних даних клієнтів через пошту support@example.com, база",
+          "summary": "Можливий витік персональних даних клієнтів через пошту support@example.com, база з'явилася на форумі, критично.",
+          "intent": "create_incident_ticket",
+          "severity": "критичний",
+          "priority": "P1",
+          "status": "open",
+          "entities": {
+            "email": [
+              "support@example.com"
+            ],
+            "domain": [
+              "example.com"
+            ],
+            "severity_market": [
+              "критично"
+            ]
+          },
+          "context_linked": true
+        },
+        "dialog": {
+          "turn": 10,
+          "history_size": 5,
+          "max_history": 5
+        },
+        "request_number": 10,
+        "elapsed_ms": 0.47,
+        "timestamp": "2026-12-06T20:55:25+00:00"
+      }
+    }
+  ],
+  "demo_summary": {
+    "total": 10,
+    "expected_matches": 10,
+    "accuracy": 1.0,
+    "average_confidence": 0.7239,
+    "severity_counts": {
+      "низький": 1,
+      "середній": 4,
+      "високий": 1,
+      "критичний": 4
+    },
+    "entity_totals": {
+      "email": 5,
+      "url": 3,
+      "protocol": 5,
+      "hostname": 4,
+      "domain": 6,
+      "hash": 1,
+      "cve": 1,
+      "severity_market": 3,
+      "port": 2,
+      "ip_address": 1,
+      "time_market": 2
+    }
+  },
+  "evaluation": {
+    "total": 18,
+    "correct": 18,
+    "accuracy": 1.0,
+    "average_confidence": 0.6068,
+    "cases": [
+      {
+        "expected": "greeting",
+        "predicted": "greeting",
+        "confidence": 0.7936,
+        "correct": true,
+        "message": "доброго дня, колеги"
+      },
+      {
+        "expected": "greeting",
+        "predicted": "greeting",
+        "confidence": 0.8477,
+        "correct": true,
+        "message": "привіт, є хвилинка поговорити"
+      },
+      {
+        "expected": "phishing_report",
+        "predicted": "phishing_report",
+        "confidence": 0.6038,
+        "correct": true,
+        "message": "надійшов лист із проханням оновити пароль за посиланням"
+      },
+      {
+        "expected": "phishing_report",
+        "predicted": "phishing_report",
+        "confidence": 0.3062,
+        "correct": true,
+        "message": "підозріла розсилка від імені служби підтримки"
+      },
+      {
+        "expected": "malware_suspicion",
+        "predicted": "malware_suspicion",
+        "confidence": 0.6741,
+        "correct": true,
+        "message": "на робочій станції раптом з'явився невідомий виконуваний файл"
+      },
+      {
+        "expected": "malware_suspicion",
+        "predicted": "malware_suspicion",
+        "confidence": 0.1759,
+        "correct": true,
+        "message": "сервер заблокував файли і показує записку про викуп"
+      },
+      {
+        "expected": "account_compromise",
+        "predicted": "account_compromise",
+        "confidence": 0.4812,
+        "correct": true,
+        "message": "у профілі користувача з'явилися входи з чужого пристрою"
+      },
+      {
+        "expected": "account_compromise",
+        "predicted": "account_compromise",
+        "confidence": 0.6598,
+        "correct": true,
+        "message": "не можу зайти в пошту, хтось змінив пароль"
+      },
+      {
+        "expected": "bruteforce_detected",
+        "predicted": "bruteforce_detected",
+        "confidence": 0.4632,
+        "correct": true,
+        "message": "система зафіксувала сотні невдалих логінів за хвилину"
+      },
+      {
+        "expected": "bruteforce_detected",
+        "predicted": "bruteforce_detected",
+        "confidence": 0.569,
+        "correct": true,
+        "message": "йде перебір паролів до RDP із зовнішньої адреси"
+      },
+      {
+        "expected": "suspicious_network_activity",
+        "predicted": "suspicious_network_activity",
+        "confidence": 0.6722,
+        "correct": true,
+        "message": "у мережі бачу регулярні звернення до невідомого домену"
+      },
+      {
+        "expected": "suspicious_network_activity",
+        "predicted": "suspicious_network_activity",
+        "confidence": 0.7064,
+        "correct": true,
+        "message": "з хоста йде сканування портів у підмережі"
+      },
+      {
+        "expected": "data_leak_suspicion",
+        "predicted": "data_leak_suspicion",
+        "confidence": 0.7129,
+        "correct": true,
+        "message": "конфіденційні дані співробітників з'явилися у відкритому доступі"
+      },
+      {
+        "expected": "data_leak_suspicion",
+        "predicted": "data_leak_suspicion",
+        "confidence": 0.2982,
+        "correct": true,
+        "message": "хтось скопіював базу клієнтів на зовнішній носій"
+      },
+      {
+        "expected": "create_incident_ticket",
+        "predicted": "create_incident_ticket",
+        "confidence": 0.7883,
+        "correct": true,
+        "message": "зафіксуй цю подію як інцидент у системі"
+      },
+      {
+        "expected": "create_incident_ticket",
+        "predicted": "create_incident_ticket",
+        "confidence": 0.8698,
+        "correct": true,
+        "message": "створи кейс для розслідування цієї атаки"
+      },
+      {
+        "expected": "unknown",
+        "predicted": "unknown",
+        "confidence": 0.5202,
+        "correct": true,
+        "message": "як спекти яблучний пиріг"
+      },
+      {
+        "expected": "unknown",
+        "predicted": "unknown",
+        "confidence": 0.7797,
+        "correct": true,
+        "message": "яка зараз погода у Львові"
+      }
+    ]
+  },
+  "api_test": {
+    "passed": true,
+    "report_file": "results/api_test.txt"
+  }
+}

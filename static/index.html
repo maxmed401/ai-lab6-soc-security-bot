@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="uk">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="SOC AI Assistant — навчальний бот для кібербезпеки: класифікація намірів, сутності, критичність та рекомендації."
+    />
+    <title>SOC AI Assistant — ЛР6 · Кулинич Д. А.</title>
+    <link rel="stylesheet" href="/static/style.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="topbar">
+        <div class="brand">
+          <div class="logo" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="26" height="26" fill="none">
+              <path
+                d="M12 2.5 20 5.6v5.6c0 5-3.3 8.9-8 10.3-4.7-1.4-8-5.3-8-10.3V5.6L12 2.5Z"
+                stroke="currentColor"
+                stroke-width="1.7"
+                stroke-linejoin="round"
+              />
+              <path
+                d="m8.4 12.1 2.3 2.3 4.9-5"
+                stroke="currentColor"
+                stroke-width="1.9"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </div>
+          <div>
+            <h1>SOC AI Assistant</h1>
+            <p>Лабораторна робота №6 · Кулинич Дмитро Андрійович · КН-2528Б</p>
+          </div>
+        </div>
+        <div class="status" role="status" aria-live="polite">
+          <span class="dot" id="status-dot"></span>
+          <span id="status-text">підключення…</span>
+          <span class="status-divider"></span>
+          <span class="badge badge-tech">TF-IDF + правила</span>
+        </div>
+      </header>
+
+      <main class="layout">
+        <section class="chat-panel" aria-label="Чат із SOC-ботом">
+          <div class="chat-toolbar">
+            <div>
+              <h2>Чат з аналітиком</h2>
+              <p>Опишіть подію — бот визначить намір, індикатори та рівень критичності.</p>
+            </div>
+            <button class="btn-ghost" id="reset-btn" type="button" title="Почати новий діалог">
+              Очистити
+            </button>
+          </div>
+
+          <div class="chat" id="chat" role="log" aria-live="polite" aria-label="Повідомлення діалогу"></div>
+
+          <div class="quick" aria-label="Швидкі приклади">
+            <span class="quick-label">Спробуйте:</span>
+            <div class="quick-buttons" id="quick-buttons"></div>
+          </div>
+
+          <form class="composer" id="composer" autocomplete="off">
+            <label class="sr-only" for="message">Повідомлення</label>
+            <textarea
+              id="message"
+              name="message"
+              rows="2"
+              maxlength="2000"
+              placeholder="Наприклад: отримав лист із посиланням на http://secure-login.example.com, просять ввести пароль…"
+              required
+            ></textarea>
+            <button class="btn-send" id="send-btn" type="submit" aria-label="Надіслати повідомлення">
+              <span>Надіслати</span>
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" aria-hidden="true">
+                <path
+                  d="m3.5 11.7 16.2-7.2c.8-.4 1.6.5 1.3 1.3l-5 15.1c-.3.9-1.5 1-2 .3l-3.6-5.1-5.5-2.6c-.8-.4-.7-1.5.1-1.8Z"
+                  stroke="currentColor"
+                  stroke-width="1.7"
+                  stroke-linejoin="round"
+                />
+                <path d="m10.4 14.1 4.8-4.8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" />
+              </svg>
+            </button>
+            <p class="composer-hint">Enter — надіслати · Shift+Enter — новий рядок · до 2000 символів</p>
+          </form>
+        </section>
+
+        <aside class="sidebar" aria-label="Аналітика сесії">
+          <section class="card">
+            <div class="card-head">
+              <h3>Останній аналіз</h3>
+              <span class="badge badge-muted" id="turn-badge">очікування</span>
+            </div>
+
+            <div class="empty-state" id="analysis-empty">
+              <div class="empty-icon" aria-hidden="true">⌁</div>
+              <p>Надішліть повідомлення, щоб побачити намір, сутності та оцінку критичності.</p>
+            </div>
+
+            <div id="analysis" hidden>
+              <div class="intent-name" id="analysis-intent">—</div>
+              <div class="confidence-line">
+                <span>Впевненість</span>
+                <strong id="analysis-conf">—</strong>
+              </div>
+              <div class="meter" aria-hidden="true"><span id="confidence-bar"></span></div>
+
+              <div class="analysis-row">
+                <span class="label">Критичність</span>
+                <span class="severity" id="analysis-severity">—</span>
+              </div>
+
+              <div class="analysis-row">
+                <span class="label">Сутності</span>
+                <span class="count" id="entity-count">0</span>
+              </div>
+              <div class="entity-chips" id="entity-chips"></div>
+
+              <div class="context-note" id="context-note" hidden></div>
+
+              <details class="top-intents" id="top-intents-box">
+                <summary>Топ-3 наміри</summary>
+                <ol id="top-intents"></ol>
+              </details>
+
+              <div class="ticket" id="ticket-box" hidden>
+                <div class="ticket-head">
+                  <span>Інцидент-тікет</span>
+                  <strong id="ticket-id">—</strong>
+                </div>
+                <div class="ticket-meta" id="ticket-meta"></div>
+              </div>
+            </div>
+          </section>
+
+          <section class="card">
+            <div class="card-head"><h3>Сесія</h3></div>
+            <div class="stats-grid">
+              <div><strong id="stat-turns">0</strong><span>реплік</span></div>
+              <div><strong id="stat-avg">—</strong><span>сер. впевненість</span></div>
+              <div><strong id="stat-critical">0</strong><span>критичних</span></div>
+            </div>
+          </section>
+
+          <section class="card">
+            <div class="card-head"><h3>Що вміє бот</h3></div>
+            <ul class="capabilities">
+              <li><span>01</span> Класифікує 9 намірів SOC-діалогу</li>
+              <li><span>02</span> Витягує 11 типів індикаторів</li>
+              <li><span>03</span> Оцінює критичність за правилами</li>
+              <li><span>04</span> Пам'ятає 5 останніх реплік</li>
+              <li><span>05</span> Формує інцидент-тікет</li>
+            </ul>
+          </section>
+
+          <p class="footnote">
+            Навчальний проєкт · Python standard library · <span id="health-meta">—</span>
+          </p>
+        </aside>
+      </main>
+    </div>
+
+    <noscript>
+      <p class="noscript">Для роботи чату потрібно увімкнути JavaScript.</p>
+    </noscript>
+    <script src="/static/app.js"></script>
+  </body>
+</html>
